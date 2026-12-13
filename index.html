@@ -304,6 +304,15 @@ document.addEventListener('DOMContentLoaded', function(){
             <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-10.jpg" alt="Foto 10 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
             <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-11.jpg" alt="Foto 11 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
             <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-12.jpg" alt="Foto 12 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-13.jpg" alt="Foto 13 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-14.jpg" alt="Foto 14 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-15.jpg" alt="Foto 15 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-16.jpg" alt="Foto 16 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-17.jpg" alt="Foto 17 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-18.jpg" alt="Foto 18 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-19.jpg" alt="Foto 19 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-20.jpg" alt="Foto 20 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
+            <figure class="memory-card"><img class="memory-photo" src="./imagenes/nosotras/foto-21.jpg" alt="Foto 21 de Maca y Agus"><figcaption>MES · AÑO</figcaption></figure>
           </div>
           <div class="memory-controls">
             <button class="memory-arrow" id="memory-prev" type="button" aria-label="Ver fotos anteriores">‹</button>
@@ -338,8 +347,8 @@ document.addEventListener('DOMContentLoaded', function(){
       const gap = parseFloat(window.getComputedStyle(memoryTrack).columnGap) || 0;
       memoryTrack.scrollBy({ left: direction * (firstCard.getBoundingClientRect().width + gap), behavior: 'smooth' });
     }
-    memoryPrev.addEventListener('click', () => moveMemory(-1));
-    memoryNext.addEventListener('click', () => moveMemory(1));
+    memoryPrev.addEventListener('click', () => moveMemory(-3));
+    memoryNext.addEventListener('click', () => moveMemory(3));
   </script>
 </body>
 </html>
