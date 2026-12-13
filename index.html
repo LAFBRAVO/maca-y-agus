@@ -338,17 +338,74 @@ document.addEventListener('DOMContentLoaded', function(){
       menuButton.setAttribute('aria-expanded', 'false');
       menuButton.setAttribute('aria-label', 'Abrir menú');
     }));
-    const memoryTrack = document.getElementById('memory-track');
-    const memoryPrev = document.getElementById('memory-prev');
-    const memoryNext = document.getElementById('memory-next');
-    function moveMemory(direction) {
-      const firstCard = memoryTrack.querySelector('.memory-card');
-      if (!firstCard) return;
-      const gap = parseFloat(window.getComputedStyle(memoryTrack).columnGap) || 0;
-      memoryTrack.scrollBy({ left: direction * (firstCard.getBoundingClientRect().width + gap), behavior: 'smooth' });
+    
+
+const memoryTrack = document.getElementById('memory-track');
+const memoryPrev = document.getElementById('memory-prev');
+const memoryNext = document.getElementById('memory-next');
+
+const originalCards = [...memoryTrack.querySelectorAll('.memory-card')];
+const cloneCount = 3;
+
+// Duplicamos las últimas fotos al principio
+const before = originalCards.slice(-cloneCount).map(card => {
+  const clone = card.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  return clone;
+});
+
+// Duplicamos las primeras fotos al final
+const after = originalCards.slice(0, cloneCount).map(card => {
+  const clone = card.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  return clone;
+});
+
+before.forEach(card => memoryTrack.prepend(card));
+after.forEach(card => memoryTrack.append(card));
+
+// Calculamos el inicio y el final del recorrido original
+function positionOf(element) {
+  return element.getBoundingClientRect().left
+    - memoryTrack.getBoundingClientRect().left
+    + memoryTrack.scrollLeft;
+}
+
+const originalStart = positionOf(originalCards[0]);
+const originalEnd = positionOf(after[0]);
+const cycleWidth = originalEnd - originalStart;
+
+// Empezamos en la primera foto original
+memoryTrack.scrollLeft = originalStart;
+
+// Avanzamos o retrocedemos
+function moveMemory(direction) {
+  const card = originalCards[0];
+  const gap = parseFloat(
+    getComputedStyle(memoryTrack).columnGap
+  ) || 0;
+
+  const step = card.getBoundingClientRect().width + gap;
+
+  memoryTrack.scrollBy({
+      left: direction * step * 3,
+      behavior: 'smooth'
+    });
+  }
+
+  memoryTrack.addEventListener('scrollend', () => {
+    const position = memoryTrack.scrollLeft;
+
+    if (position >= originalStart + cycleWidth - 2) {
+      memoryTrack.scrollLeft = position - cycleWidth;
+    } else if (position < originalStart - 2) {
+      memoryTrack.scrollLeft = position + cycleWidth;
     }
-    memoryPrev.addEventListener('click', () => moveMemory(-3));
-    memoryNext.addEventListener('click', () => moveMemory(3));
+  });
+
+  memoryPrev.addEventListener('click', () => moveMemory(-1));
+  memoryNext.addEventListener('click', () => moveMemory(1));
+
   </script>
 </body>
 </html>
